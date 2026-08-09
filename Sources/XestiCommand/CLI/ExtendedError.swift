@@ -10,6 +10,9 @@ private import XestiText
 /// An extended error also provides formatting capabilities intended for use by
 /// command-line tools.
 public protocol ExtendedError: EnhancedError, CustomStringConvertible {
+
+    // MARK: Public Instance Properties
+
     /// The `ExitCode` value associated with this error. Defaults to `.failure`.
     var exitCode: ExitCode { get }
 
@@ -26,7 +29,7 @@ public protocol ExtendedError: EnhancedError, CustomStringConvertible {
     var messagePrefix: String { get }
 }
 
-// MARK: - (defaults)
+// MARK: -
 
 extension ExtendedError {
 

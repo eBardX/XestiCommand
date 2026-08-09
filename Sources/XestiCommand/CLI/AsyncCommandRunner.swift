@@ -8,6 +8,11 @@ private import XestiTools
 /// A generic command runner that can run both asynchronous and synchronous
 /// commands.
 public enum AsyncCommandRunner<Command: AsyncParsableCommand> {
+}
+
+// MARK: -
+
+extension AsyncCommandRunner {
 
     // MARK: Public Type Methods
 

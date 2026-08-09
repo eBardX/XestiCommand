@@ -11,7 +11,7 @@ public import XestiTools
 /// program as a subprocess of the current process.
 open class Subprocess {
 
-    // MARK: Public Nested Types
+    // MARK: Public Type Aliases
 
     /// The result of running a `Subprocess` instance.
     ///
@@ -68,6 +68,15 @@ open class Subprocess {
 
         self.process = tmpProcess
     }
+
+    // MARK: Private Instance Properties
+
+    private let process: Process
+}
+
+// MARK: -
+
+extension Subprocess {
 
     // MARK: Public Instance Methods
 
@@ -132,9 +141,5 @@ open class Subprocess {
              error: errorData)
         }
     }
-
-    // MARK: Private Instance Properties
-
-    private let process: Process
 }
 #endif

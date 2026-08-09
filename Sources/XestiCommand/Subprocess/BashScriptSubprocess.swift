@@ -1,4 +1,4 @@
-// © 2020–2026 John Gary Pusey (see LICENSE.md)
+// © 2024–2026 John Gary Pusey (see LICENSE.md)
 
 #if os(macOS)
 public import System
@@ -42,6 +42,11 @@ open class BashScriptSubprocess: Subprocess {
                    environment: environment,
                    standardIO: standardIO)
     }
+}
+
+// MARK: -
+
+extension BashScriptSubprocess {
 
     // MARK: Private Type Methods
 

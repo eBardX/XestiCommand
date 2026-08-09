@@ -7,6 +7,11 @@ private import XestiTools
 
 /// A generic command runner that can run synchronous commands only.
 public enum CommandRunner<Command: ParsableCommand> {
+}
+
+// MARK: -
+
+extension CommandRunner {
 
     // MARK: Public Type Methods
 

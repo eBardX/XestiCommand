@@ -12,14 +12,21 @@ struct ExtendedErrorTests {
 
 extension ExtendedErrorTests {
     @Test
-    func test_exitCode_default() {
+    func exitCode_default() {
         let error = MockExtendedError(message: "oops")
 
         #expect(error.exitCode == .failure)
     }
 
     @Test
-    func test_hints_defaultFromCauses() {
+    func hintsPrefix_default() {
+        let error = MockExtendedError(message: "oops")
+
+        #expect(error.hintsPrefix == "     - ")
+    }
+
+    @Test
+    func hints_defaultFromCauses() {
         let inner = MockExtendedError(message: "root cause")
         let outer = MockExtendedError(message: "oops",
                                       cause: inner)
@@ -28,7 +35,7 @@ extension ExtendedErrorTests {
     }
 
     @Test
-    func test_hints_nestedCauses() {
+    func hints_nestedCauses() {
         let innermost = MockExtendedError(message: "deepest")
         let inner = MockExtendedError(message: "middle",
                                       cause: innermost)
@@ -39,30 +46,16 @@ extension ExtendedErrorTests {
     }
 
     @Test
-    func test_hints_noCause() {
+    func hints_noCause() {
         let error = MockExtendedError(message: "oops")
 
         #expect(error.hints.isEmpty)
     }
 
     @Test
-    func test_hintsPrefix_default() {
-        let error = MockExtendedError(message: "oops")
-
-        #expect(error.hintsPrefix == "     - ")
-    }
-
-    @Test
-    func test_messagePrefix_default() {
+    func messagePrefix_default() {
         let error = MockExtendedError(message: "oops")
 
         #expect(error.messagePrefix == "Error: ")
     }
-}
-
-// MARK: - MockExtendedError
-
-private struct MockExtendedError: ExtendedError {
-    var message: String
-    var cause: (any EnhancedError)?
 }
