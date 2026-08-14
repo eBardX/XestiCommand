@@ -37,10 +37,14 @@ extension SubprocessTests {
         let subprocess = Subprocess(executablePath: FilePath("/bin/pwd"),
                                     currentDirectoryPath: dir)
 
-        withKnownIssue("run() races waitUntilExit() against its readabilityHandler-based pipe capture, and can lose the last chunk of output when the child exits quickly.",
+        withKnownIssue("""
+                       run() races waitUntilExit() against its readabilityHandler-\
+                       based pipe capture, and can lose the last chunk of output \
+                       when the child exits quickly.
+                       """,
                        isIntermittent: true) {
             let result = try subprocess.run()
-            let output = String(decoding: result.output, as: UTF8.self)
+            let output = try #require(String(bytes: result.output, encoding: .utf8))
                 .trimmingCharacters(in: .whitespacesAndNewlines)
 
             #expect(FilePath(output) == dir.resolvingSymbolicLinks())
@@ -53,11 +57,15 @@ extension SubprocessTests {
                                     arguments: ["-c", "echo $GREETING"],
                                     environment: ["GREETING": "hello"])
 
-        withKnownIssue("run() races waitUntilExit() against its readabilityHandler-based pipe capture, and can lose the last chunk of output when the child exits quickly.",
+        withKnownIssue("""
+                       run() races waitUntilExit() against its readabilityHandler-\
+                       based pipe capture, and can lose the last chunk of output \
+                       when the child exits quickly.
+                       """,
                        isIntermittent: true) {
             let result = try subprocess.run()
 
-            #expect(String(decoding: result.output, as: UTF8.self) == "hello\n")
+            #expect(String(bytes: result.output, encoding: .utf8) == "hello\n")
         }
     }
 
@@ -70,10 +78,14 @@ extension SubprocessTests {
 
         #expect(result.status == 0)
 
-        withKnownIssue("run() races waitUntilExit() against its readabilityHandler-based pipe capture, and can lose the last chunk of output when the child exits quickly.",
+        withKnownIssue("""
+                       run() races waitUntilExit() against its readabilityHandler-\
+                       based pipe capture, and can lose the last chunk of output \
+                       when the child exits quickly.
+                       """,
                        isIntermittent: true) {
-            #expect(String(decoding: result.output, as: UTF8.self) == "out\n")
-            #expect(String(decoding: result.error, as: UTF8.self) == "err\n")
+            #expect(String(bytes: result.output, encoding: .utf8) == "out\n")
+            #expect(String(bytes: result.error, encoding: .utf8) == "err\n")
         }
     }
 

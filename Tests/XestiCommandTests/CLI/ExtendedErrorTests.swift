@@ -28,8 +28,8 @@ extension ExtendedErrorTests {
     @Test
     func hints_defaultFromCauses() {
         let inner = MockExtendedError(message: "root cause")
-        let outer = MockExtendedError(message: "oops",
-                                      cause: inner)
+        let outer = MockExtendedError(cause: inner,
+                                      message: "oops")
 
         #expect(outer.hints == ["root cause"])
     }
@@ -37,10 +37,10 @@ extension ExtendedErrorTests {
     @Test
     func hints_nestedCauses() {
         let innermost = MockExtendedError(message: "deepest")
-        let inner = MockExtendedError(message: "middle",
-                                      cause: innermost)
-        let outer = MockExtendedError(message: "oops",
-                                      cause: inner)
+        let inner = MockExtendedError(cause: innermost,
+                                      message: "middle")
+        let outer = MockExtendedError(cause: inner,
+                                      message: "oops")
 
         #expect(outer.hints == ["middle", "deepest"])
     }

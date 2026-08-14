@@ -21,12 +21,16 @@ extension BashScriptSubprocessTests {
         let script = try makeExecutableFile(in: dir,
                                             contents: "#!/bin/bash\nprintf '%s\\n' \"$@\"\n")
 
-        withKnownIssue("Subprocess.run() races waitUntilExit() against its readabilityHandler-based pipe capture, and can lose the last chunk of output when the child exits quickly.",
+        withKnownIssue("""
+                       Subprocess.run() races waitUntilExit() against its readabilityHandler-\
+                       based pipe capture, and can lose the last chunk of output \
+                       when the child exits quickly.
+                       """,
                        isIntermittent: true) {
             let result = try BashScriptSubprocess(scriptPath: script,
                                                   arguments: ["one", "two"]).run()
 
-            #expect(String(decoding: result.output, as: UTF8.self) == "one\ntwo\n")
+            #expect(String(bytes: result.output, encoding: .utf8) == "one\ntwo\n")
         }
     }
 
@@ -39,12 +43,16 @@ extension BashScriptSubprocessTests {
         let script = try makeExecutableFile(in: dir,
                                             contents: "#!/bin/bash\nprintf '%s\\n' \"$@\"\n")
 
-        withKnownIssue("Subprocess.run() races waitUntilExit() against its readabilityHandler-based pipe capture, and can lose the last chunk of output when the child exits quickly.",
+        withKnownIssue("""
+                       Subprocess.run() races waitUntilExit() against its readabilityHandler-\
+                       based pipe capture, and can lose the last chunk of output \
+                       when the child exits quickly.
+                       """,
                        isIntermittent: true) {
             let result = try BashScriptSubprocess(scriptPath: script,
                                                   arguments: ["it's a test", "two words"]).run()
 
-            #expect(String(decoding: result.output, as: UTF8.self) == "it's a test\ntwo words\n")
+            #expect(String(bytes: result.output, encoding: .utf8) == "it's a test\ntwo words\n")
         }
     }
 
@@ -57,11 +65,15 @@ extension BashScriptSubprocessTests {
         let script = try makeExecutableFile(in: dir,
                                             contents: "#!/bin/bash\necho hello\n")
 
-        withKnownIssue("Subprocess.run() races waitUntilExit() against its readabilityHandler-based pipe capture, and can lose the last chunk of output when the child exits quickly.",
+        withKnownIssue("""
+                       Subprocess.run() races waitUntilExit() against its readabilityHandler-\
+                       based pipe capture, and can lose the last chunk of output \
+                       when the child exits quickly.
+                       """,
                        isIntermittent: true) {
             let result = try BashScriptSubprocess(scriptPath: script).run()
 
-            #expect(String(decoding: result.output, as: UTF8.self) == "hello\n")
+            #expect(String(bytes: result.output, encoding: .utf8) == "hello\n")
         }
     }
 }
