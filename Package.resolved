@@ -1,5 +1,5 @@
 {
-  "originHash" : "ce2d19096e5ecb112dc90839a34330f0f02c1ed95dff680344fdc6f1e5b70e7f",
+  "originHash" : "3873b0b332807b4e8dd0ee2cd283a2b91ba1475dd5fa2c3a0632dd37f53b2dc9",
   "pins" : [
     {
       "identity" : "swift-argument-parser",
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/eBardX/XestiTools.git",
       "state" : {
-        "revision" : "05991497b8c7cb5ccfd4c9440c5b8548f6989ab3",
-        "version" : "9.1.0"
+        "revision" : "35a4c43dde224aadcadad66dac7a35104537694d",
+        "version" : "10.0.0"
       }
     }
   ],
